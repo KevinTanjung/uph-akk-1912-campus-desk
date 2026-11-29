@@ -81,14 +81,14 @@ export default function Categories() {
         </p>
       )}
       <section className="mb-6 min-w-0 rounded-[13px] bg-white p-[26px] max-[700px]:p-5">
-        <h2>{editing ? "Rename category" : "New category"}</h2>
+        <h2>{editing ? "Rename Category" : "New Category"}</h2>
         <form
           key={editing?.id || "new"}
           className="grid max-w-[740px] gap-[22px]"
           onSubmit={save}
         >
           <label>
-            Category name
+            Category Name
             <input
               name="name"
               defaultValue={editing?.name}
@@ -100,15 +100,15 @@ export default function Categories() {
           </label>
           <div className="flex flex-wrap items-center gap-3">
             <button
-              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-transparent bg-[#1d6257] px-[18px] py-[11px] font-semibold text-white no-underline"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center text-center gap-2 rounded-lg border border-transparent bg-[#1d6257] px-[18px] py-[11px] font-semibold text-white no-underline"
               disabled={busy}
             >
-              {busy ? "Saving..." : editing ? "Save name" : "Add category"}
+              {busy ? "Saving..." : editing ? "Save Name" : "Add Category"}
             </button>
             {editing && (
               <button
                 type="button"
-                className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-[#a7b8b8] bg-white px-[18px] py-[11px] font-semibold text-[#172c35] no-underline"
+                className="inline-flex min-h-11 shrink-0 items-center justify-center text-center gap-2 rounded-lg border border-[#a7b8b8] bg-white px-[18px] py-[11px] font-semibold text-[#172c35] no-underline"
                 disabled={busy}
                 onClick={() => setEditing(null)}
               >
@@ -119,7 +119,7 @@ export default function Categories() {
         </form>
       </section>
       <section className="mb-6 min-w-0 rounded-[13px] bg-white p-[26px] max-[700px]:p-5">
-        <h2>Campus services</h2>
+        <h2>Campus Services</h2>
         <LoadState {...state} retry={state.reload} />
         {state.data &&
           (state.data.data.length ? (
@@ -139,7 +139,7 @@ export default function Categories() {
                     </td>
                     <td>
                       <span
-                        className={`inline-block whitespace-nowrap rounded-full px-3 py-[5px] text-xs font-bold ${row.active ? "bg-[#dff3ea] text-[#1b684c]" : "bg-[#fff3d6] text-[#765400]"}`}
+                        className={`inline-flex min-w-[88px] items-center justify-center whitespace-nowrap rounded-full text-center px-3 py-[5px] text-xs font-bold ${row.active ? "bg-[#dff3ea] text-[#1b684c]" : "bg-[#fff3d6] text-[#765400]"}`}
                       >
                         {row.active ? "Active" : "Inactive"}
                       </span>
@@ -147,7 +147,7 @@ export default function Categories() {
                     <td>
                       <div className="flex flex-wrap items-center gap-3">
                         <button
-                          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-[#a7b8b8] bg-white px-[18px] py-[11px] font-semibold text-[#172c35] no-underline"
+                          className="inline-flex min-h-11 shrink-0 items-center justify-center text-center gap-2 rounded-lg border border-[#a7b8b8] bg-white px-[18px] py-[11px] font-semibold text-[#172c35] no-underline"
                           disabled={busy}
                           aria-label={`Rename ${row.name}`}
                           onClick={() => {
@@ -158,7 +158,7 @@ export default function Categories() {
                           Rename
                         </button>
                         <button
-                          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-[#a7b8b8] bg-white px-[18px] py-[11px] font-semibold text-[#172c35] no-underline"
+                          className="inline-flex min-h-11 shrink-0 items-center justify-center text-center gap-2 rounded-lg border border-[#a7b8b8] bg-white px-[18px] py-[11px] font-semibold text-[#172c35] no-underline"
                           disabled={busy}
                           aria-label={`${row.active ? "Deactivate" : "Activate"} ${row.name}`}
                           onClick={() => change(row)}
@@ -166,7 +166,7 @@ export default function Categories() {
                           {row.active ? "Deactivate" : "Activate"}
                         </button>
                         <button
-                          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-[#dcaba5] bg-[#fff1ef] px-[18px] py-[11px] font-semibold text-[#922e21] no-underline"
+                          className="inline-flex min-h-11 shrink-0 items-center justify-center text-center gap-2 rounded-lg border border-[#dcaba5] bg-[#fff1ef] px-[18px] py-[11px] font-semibold text-[#922e21] no-underline"
                           disabled={busy}
                           aria-label={`Delete ${row.name}`}
                           onClick={() => setDeleting(row)}
@@ -181,7 +181,7 @@ export default function Categories() {
             </table>
           ) : (
             <div className="px-5 py-11 text-center [&_h2]:mb-2.5">
-              <h2>No categories yet</h2>
+              <h2>No Categories Yet</h2>
               <p>
                 Add your first service above. Students can then submit requests
                 for it.

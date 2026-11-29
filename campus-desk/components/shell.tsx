@@ -68,7 +68,7 @@ export default function Shell({
             Menu
           </button>
           <p className="mb-11 mt-1 px-2.5 text-[13px] text-[#c5d9d1] max-[700px]:hidden">
-            Campus services
+            Campus Services
           </p>
           <nav
             id="navigation"
@@ -79,7 +79,7 @@ export default function Shell({
               ["/dashboard", "Overview"],
               [
                 "/requests",
-                actor.role === "staff" ? "All requests" : "My requests",
+                actor.role === "staff" ? "All Requests" : "My Requests",
               ],
               ...(actor.role === "staff"
                 ? [["/categories", "Categories"]]
@@ -105,7 +105,7 @@ export default function Shell({
               disabled={busy}
               onClick={logout}
             >
-              {busy ? "Logging out..." : "Log out"}
+              {busy ? "Logging Out..." : "Log Out"}
             </button>
             {error && <p role="alert">{error}</p>}
           </div>

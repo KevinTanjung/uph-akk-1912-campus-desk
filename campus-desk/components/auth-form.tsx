@@ -73,7 +73,7 @@ export default function AuthForm({ register = false }: { register?: boolean }) {
         <small>Built around your campus day.</small>
       </aside>
       <main className="flex flex-col justify-center px-[10%] py-[8vh] [&_h1]:mb-3 [&_form]:mt-6 max-[700px]:px-6 max-[700px]:py-[30px]">
-        <h1>{register ? "Create your account" : "Welcome back"}</h1>
+        <h1>{register ? "Create Your Account" : "Welcome Back"}</h1>
         <p className="text-[var(--muted)]">
           {register
             ? "Submit requests and keep track of their progress."
@@ -94,7 +94,7 @@ export default function AuthForm({ register = false }: { register?: boolean }) {
         >
           {register && (
             <label>
-              Full name
+              Full Name
               <input
                 name="name"
                 autoComplete="name"
@@ -108,7 +108,7 @@ export default function AuthForm({ register = false }: { register?: boolean }) {
             </label>
           )}
           <label>
-            Email address
+            Email Address
             <input
               name="email"
               type="email"
@@ -146,16 +146,16 @@ export default function AuthForm({ register = false }: { register?: boolean }) {
             </small>
           )}
           <button
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-transparent bg-[#1d6257] px-[18px] py-[11px] font-semibold text-white no-underline"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center text-center gap-2 rounded-lg border border-transparent bg-[#1d6257] px-[18px] py-[11px] font-semibold text-white no-underline"
             disabled={busy}
           >
-            {busy ? "Please wait..." : register ? "Create account" : "Log in"}
+            {busy ? "Please Wait..." : register ? "Create Account" : "Log In"}
           </button>
         </form>
         <p style={{ marginTop: 24 }}>
           {register ? "Already have an account?" : "New to Campus Desk?"}{" "}
           <Link href={register ? "/login" : "/register"}>
-            {register ? "Log in" : "Create an account"}
+            {register ? "Log In" : "Create an Account"}
           </Link>
         </p>
       </main>

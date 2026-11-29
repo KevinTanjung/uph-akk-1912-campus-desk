@@ -31,15 +31,15 @@ export default function RequestsPage() {
   return (
     <>
       <Heading
-        title={actor.role === "staff" ? "All requests" : "My requests"}
+        title={actor.role === "staff" ? "All Requests" : "My Requests"}
         description="Find a request and follow its progress."
         action={
           actor.role === "student" ? (
             <Link
               href="/requests/new"
-              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-transparent bg-[#1d6257] px-[18px] py-[11px] font-semibold text-white no-underline"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center text-center gap-2 rounded-lg border border-transparent bg-[#1d6257] px-[18px] py-[11px] font-semibold text-white no-underline"
             >
-              + New request
+              + New Request
             </Link>
           ) : undefined
         }
@@ -50,7 +50,7 @@ export default function RequestsPage() {
           onSubmit={apply}
         >
           <label>
-            Search titles
+            Search Titles
             <input
               type="search"
               name="q"
@@ -61,16 +61,16 @@ export default function RequestsPage() {
           <label>
             Status
             <select name="status">
-              <option value="">All statuses</option>
+              <option value="">All Statuses</option>
               <option value="open">Open</option>
-              <option value="in_progress">In progress</option>
+              <option value="in_progress">In Progress</option>
               <option value="resolved">Resolved</option>
             </select>
           </label>
           <label>
             Category
             <select name="categoryId">
-              <option value="">All categories</option>
+              <option value="">All Categories</option>
               {categories.data?.data.map((cat) => (
                 <option key={cat.id} value={cat.id}>
                   {cat.name}
@@ -80,15 +80,15 @@ export default function RequestsPage() {
             </select>
           </label>
           <label>
-            Sort by
+            Sort By
             <select name="sort">
-              <option value="newest">Newest first</option>
-              <option value="oldest">Oldest first</option>
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
               <option value="title_asc">Title A to Z</option>
               <option value="title_desc">Title Z to A</option>
             </select>
           </label>
-          <button className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-[#a7b8b8] bg-white px-[18px] py-[11px] font-semibold text-[#172c35] no-underline">
+          <button className="inline-flex min-h-11 shrink-0 items-center justify-center text-center gap-2 rounded-lg border border-[#a7b8b8] bg-white px-[18px] py-[11px] font-semibold text-[#172c35] no-underline">
             Apply
           </button>
         </form>
@@ -102,7 +102,7 @@ export default function RequestsPage() {
               <RequestTable rows={data.data} staff={actor.role === "staff"} />
             ) : (
               <div className="px-5 py-11 text-center [&_h2]:mb-2.5">
-                <h2>No matching requests</h2>
+                <h2>No Matching Requests</h2>
                 <p className="text-[var(--muted)]">
                   Try different filters
                   {actor.role === "student"
@@ -119,14 +119,14 @@ export default function RequestsPage() {
               </span>
               <div className="flex flex-wrap items-center gap-3">
                 <button
-                  className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-[#a7b8b8] bg-white px-[18px] py-[11px] font-semibold text-[#172c35] no-underline"
+                  className="inline-flex min-h-11 shrink-0 items-center justify-center text-center gap-2 rounded-lg border border-[#a7b8b8] bg-white px-[18px] py-[11px] font-semibold text-[#172c35] no-underline"
                   disabled={page === 1}
                   onClick={() => setPage(page - 1)}
                 >
                   Previous
                 </button>
                 <button
-                  className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-[#a7b8b8] bg-white px-[18px] py-[11px] font-semibold text-[#172c35] no-underline"
+                  className="inline-flex min-h-11 shrink-0 items-center justify-center text-center gap-2 rounded-lg border border-[#a7b8b8] bg-white px-[18px] py-[11px] font-semibold text-[#172c35] no-underline"
                   disabled={page * data.pageSize >= data.total}
                   onClick={() => setPage(page + 1)}
                 >

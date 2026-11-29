@@ -7,7 +7,7 @@ import { statusLabels, type Status, type ServiceRequest } from "@/lib/types";
 export function StatusBadge({ status }: { status: Status }) {
   return (
     <span
-      className={`inline-block whitespace-nowrap rounded-full px-3 py-[5px] text-xs font-bold ${status === "open" ? "bg-[#fff3d6] text-[#765400]" : status === "in_progress" ? "bg-[#e4efff] text-[#244e8c]" : "bg-[#dff3ea] text-[#1b684c]"}`}
+      className={`inline-flex min-w-[88px] items-center justify-center whitespace-nowrap rounded-full text-center px-3 py-[5px] text-xs font-bold ${status === "open" ? "bg-[#fff3d6] text-[#765400]" : status === "in_progress" ? "bg-[#e4efff] text-[#244e8c]" : "bg-[#dff3ea] text-[#1b684c]"}`}
     >
       {statusLabels[status]}
     </span>
@@ -58,10 +58,10 @@ export function LoadState({
       >
         <p>{error.message}</p>
         <button
-          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-[#a7b8b8] bg-white px-[18px] py-[11px] font-semibold text-[#172c35] no-underline"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center text-center gap-2 rounded-lg border border-[#a7b8b8] bg-white px-[18px] py-[11px] font-semibold text-[#172c35] no-underline"
           onClick={retry}
         >
-          Try again
+          Try Again
         </button>
       </div>
     );
@@ -160,7 +160,7 @@ export function ConfirmDialog({
       <p>{children}</p>
       <div className="flex flex-wrap items-center gap-3">
         <button
-          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-[#a7b8b8] bg-white px-[18px] py-[11px] font-semibold text-[#172c35] no-underline"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center text-center gap-2 rounded-lg border border-[#a7b8b8] bg-white px-[18px] py-[11px] font-semibold text-[#172c35] no-underline"
           disabled={busy}
           onClick={onCancel}
           autoFocus
@@ -168,7 +168,7 @@ export function ConfirmDialog({
           Cancel
         </button>
         <button
-          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-[#dcaba5] bg-[#fff1ef] px-[18px] py-[11px] font-semibold text-[#922e21] no-underline"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center text-center gap-2 rounded-lg border border-[#dcaba5] bg-[#fff1ef] px-[18px] py-[11px] font-semibold text-[#922e21] no-underline"
           disabled={busy}
           onClick={onConfirm}
         >

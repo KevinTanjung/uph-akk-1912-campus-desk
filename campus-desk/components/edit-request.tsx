@@ -12,7 +12,7 @@ export default function EditRequest({ id }: { id: string }) {
   return (
     <>
       <Heading
-        title="Edit request"
+        title="Edit Request"
         description="You can change your request while it is open."
       />
       <section className="mb-6 min-w-0 rounded-[13px] bg-white p-[26px] max-[700px]:p-5">
@@ -25,7 +25,7 @@ export default function EditRequest({ id }: { id: string }) {
               <p className="mb-6 rounded-lg bg-[#eaf4ef] px-5 py-4">
                 This request is no longer open and cannot be edited.
               </p>
-              <Link href={`/requests/${id}`}>Back to request</Link>
+              <Link href={`/requests/${id}`}>Back to Request</Link>
             </>
           ))}
       </section>

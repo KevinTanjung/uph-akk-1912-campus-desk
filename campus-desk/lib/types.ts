@@ -6,7 +6,7 @@ export type Status = "open" | "in_progress" | "resolved";
 
 export const statusLabels: Record<Status, string> = {
   open: "Open",
-  in_progress: "In progress",
+  in_progress: "In Progress",
   resolved: "Resolved",
 };
 

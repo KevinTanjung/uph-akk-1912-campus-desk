@@ -75,14 +75,14 @@ export default function RequestDetail({ id }: { id: string }) {
   return (
     <>
       <Heading
-        title="Request details"
+        title="Request Details"
         description="The latest information about this campus service request."
         action={
           <Link
             href="/requests"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-[#a7b8b8] bg-white px-[18px] py-[11px] font-semibold text-[#172c35] no-underline"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center text-center gap-2 rounded-lg border border-[#a7b8b8] bg-white px-[18px] py-[11px] font-semibold text-[#172c35] no-underline"
           >
-            Back to requests
+            Back to Requests
           </Link>
         }
       />
@@ -101,7 +101,7 @@ export default function RequestDetail({ id }: { id: string }) {
               </p>
               {row.resolutionNote && (
                 <>
-                  <h3>Staff note</h3>
+                  <h3>Staff Note</h3>
                   <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">
                     {row.resolutionNote}
                   </p>
@@ -110,17 +110,17 @@ export default function RequestDetail({ id }: { id: string }) {
               {actor.role === "student" && row.status === "open" && (
                 <div className="flex flex-wrap items-center gap-3">
                   <Link
-                    className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-[#a7b8b8] bg-white px-[18px] py-[11px] font-semibold text-[#172c35] no-underline"
+                    className="inline-flex min-h-11 shrink-0 items-center justify-center text-center gap-2 rounded-lg border border-[#a7b8b8] bg-white px-[18px] py-[11px] font-semibold text-[#172c35] no-underline"
                     href={`/requests/${id}/edit`}
                   >
-                    Edit request
+                    Edit Request
                   </Link>
                   <button
-                    className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-[#dcaba5] bg-[#fff1ef] px-[18px] py-[11px] font-semibold text-[#922e21] no-underline"
+                    className="inline-flex min-h-11 shrink-0 items-center justify-center text-center gap-2 rounded-lg border border-[#dcaba5] bg-[#fff1ef] px-[18px] py-[11px] font-semibold text-[#922e21] no-underline"
                     disabled={busy}
                     onClick={() => setConfirm(true)}
                   >
-                    Delete request
+                    Delete Request
                   </button>
                 </div>
               )}
@@ -132,7 +132,7 @@ export default function RequestDetail({ id }: { id: string }) {
               )}
             </section>
             <aside className="mb-6 min-w-0 rounded-[13px] bg-white p-[26px] max-[700px]:p-5">
-              <h2>Request information</h2>
+              <h2>Request Information</h2>
               <dl className="grid gap-[18px] [&_dt]:text-xs [&_dt]:uppercase [&_dt]:tracking-wide [&_dt]:text-[var(--muted)] [&_dd]:mt-[3px] [&_dd]:ml-0 [&_dd]:[overflow-wrap:anywhere]">
                 <div>
                   <dt>Category</dt>
@@ -143,7 +143,7 @@ export default function RequestDetail({ id }: { id: string }) {
                   <dd>{row.reporter?.name}</dd>
                 </div>
                 <div>
-                  <dt>Location or collection</dt>
+                  <dt>Location or Service Point</dt>
                   <dd>{row.location || "Not specified"}</dd>
                 </div>
                 <div>
@@ -167,15 +167,15 @@ export default function RequestDetail({ id }: { id: string }) {
             <section className="mb-6 min-w-0 rounded-[13px] bg-white p-[26px] max-[700px]:p-5">
               <h2>
                 {row.status === "open"
-                  ? "Start working on this request"
-                  : "Resolve this request"}
+                  ? "Start Work on This Request"
+                  : "Resolve This Request"}
               </h2>
               <form
                 className="grid max-w-[740px] gap-[22px]"
                 onSubmit={progress}
               >
                 <label>
-                  Staff note{" "}
+                  Staff Note{" "}
                   {row.status === "open" && (
                     <span className="text-[var(--muted)]">(optional)</span>
                   )}
@@ -193,14 +193,14 @@ export default function RequestDetail({ id }: { id: string }) {
                   <FieldError name="resolutionNote" fields={fields} />
                 </label>
                 <button
-                  className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-transparent bg-[#1d6257] px-[18px] py-[11px] font-semibold text-white no-underline"
+                  className="inline-flex min-h-11 shrink-0 items-center justify-center text-center gap-2 rounded-lg border border-transparent bg-[#1d6257] px-[18px] py-[11px] font-semibold text-white no-underline"
                   disabled={busy}
                 >
                   {busy
                     ? "Saving..."
                     : row.status === "open"
-                      ? "Mark in progress"
-                      : "Mark resolved"}
+                      ? "Mark In Progress"
+                      : "Mark Resolved"}
                 </button>
               </form>
             </section>
@@ -209,7 +209,7 @@ export default function RequestDetail({ id }: { id: string }) {
       )}
       {confirm && (
         <ConfirmDialog
-          title="Delete this request?"
+          title="Delete This Request?"
           busy={busy}
           onCancel={() => setConfirm(false)}
           onConfirm={remove}

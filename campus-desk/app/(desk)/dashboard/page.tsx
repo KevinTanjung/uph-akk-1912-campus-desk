@@ -22,10 +22,10 @@ export default function DashboardPage() {
         }
         action={
           <Link
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-transparent bg-[#1d6257] px-[18px] py-[11px] font-semibold text-white no-underline"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center text-center gap-2 rounded-lg border border-transparent bg-[#1d6257] px-[18px] py-[11px] font-semibold text-white no-underline"
             href={actor.role === "staff" ? "/requests" : "/requests/new"}
           >
-            {actor.role === "staff" ? "Review requests" : "+ New request"}
+            {actor.role === "staff" ? "Review Requests" : "+ New Request"}
           </Link>
         }
       />
@@ -37,9 +37,9 @@ export default function DashboardPage() {
             aria-label="Request counts"
           >
             {[
-              ["Total requests", data.counts.total],
+              ["Total Requests", data.counts.total],
               ["Open", data.counts.open],
-              ["In progress", data.counts.inProgress],
+              ["In Progress", data.counts.inProgress],
               ["Resolved", data.counts.resolved],
             ].map(([label, count]) => (
               <div
@@ -53,8 +53,8 @@ export default function DashboardPage() {
           </section>
           <section className="mb-6 min-w-0 rounded-[13px] bg-white p-[26px] max-[700px]:p-5">
             <div className="mb-[18px] flex items-center justify-between gap-4 [&_h2]:m-0 max-[700px]:items-start max-[700px]:[&_h2]:text-xl">
-              <h2>Recent requests</h2>
-              <Link href="/requests">View all →</Link>
+              <h2>Recent Requests</h2>
+              <Link href="/requests">View All →</Link>
             </div>
             <p className="text-[var(--muted)]">
               The five most recent requests you can access.
@@ -66,7 +66,7 @@ export default function DashboardPage() {
               />
             ) : (
               <div className="px-5 py-11 text-center [&_h2]:mb-2.5">
-                <h2>No requests yet</h2>
+                <h2>No Requests Yet</h2>
                 <p className="text-[var(--muted)]">
                   {actor.role === "staff"
                     ? "Student requests will appear here."
@@ -75,9 +75,9 @@ export default function DashboardPage() {
                 {actor.role === "student" && (
                   <Link
                     href="/requests/new"
-                    className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-transparent bg-[#1d6257] px-[18px] py-[11px] font-semibold text-white no-underline"
+                    className="inline-flex min-h-11 shrink-0 items-center justify-center text-center gap-2 rounded-lg border border-transparent bg-[#1d6257] px-[18px] py-[11px] font-semibold text-white no-underline"
                   >
-                    New request
+                    New Request
                   </Link>
                 )}
               </div>

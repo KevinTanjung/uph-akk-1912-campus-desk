@@ -110,7 +110,7 @@ export default function RequestForm({
                 }
               >
                 <option value="" disabled>
-                  Choose a service
+                  Choose a Service
                 </option>
                 {inactive && (
                   <option value={existing.category.id}>
@@ -124,6 +124,21 @@ export default function RequestForm({
                 ))}
               </select>
               <FieldError name="categoryId" fields={fields} />
+            </label>
+            <label>
+              Location or Service Point{" "}
+              <span className="text-[var(--muted)]">(optional)</span>
+              <input
+                name="location"
+                defaultValue={existing?.location}
+                maxLength={120}
+                aria-invalid={!!fields.location}
+                aria-describedby={
+                  fields.location ? "location-error" : undefined
+                }
+                placeholder="For example, Student Services counter"
+              />
+              <FieldError name="location" fields={fields} />
             </label>
             <label>
               Description
@@ -141,35 +156,20 @@ export default function RequestForm({
               />
               <FieldError name="description" fields={fields} />
             </label>
-            <label>
-              Location or collection point{" "}
-              <span className="text-[var(--muted)]">(optional)</span>
-              <input
-                name="location"
-                defaultValue={existing?.location}
-                maxLength={120}
-                aria-invalid={!!fields.location}
-                aria-describedby={
-                  fields.location ? "location-error" : undefined
-                }
-                placeholder="For example, Student Services counter"
-              />
-              <FieldError name="location" fields={fields} />
-            </label>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3 max-[700px]:flex-col max-[700px]:items-stretch">
               <button
-                className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-transparent bg-[#1d6257] px-[18px] py-[11px] font-semibold text-white no-underline"
+                className="inline-flex min-h-11 shrink-0 items-center justify-center text-center gap-2 rounded-lg border border-transparent bg-[#1d6257] px-[18px] py-[11px] font-semibold text-white no-underline"
                 disabled={busy || !!noCategories}
               >
                 {busy
                   ? "Saving..."
                   : existing
-                    ? "Save changes"
-                    : "Submit request"}
+                    ? "Save Changes"
+                    : "Submit Request"}
               </button>
               <Link
                 href={existing ? `/requests/${existing.id}` : "/requests"}
-                className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-[#a7b8b8] bg-white px-[18px] py-[11px] font-semibold text-[#172c35] no-underline"
+                className="inline-flex min-h-11 shrink-0 items-center justify-center text-center gap-2 rounded-lg border border-[#a7b8b8] bg-white px-[18px] py-[11px] font-semibold text-[#172c35] no-underline"
               >
                 Cancel
               </Link>
