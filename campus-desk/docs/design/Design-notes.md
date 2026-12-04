@@ -1,6 +1,6 @@
 # Campus Desk UI mockups
 
-[Figma design](https://www.figma.com/design/rQ6UIsvVyf3ZrO5AecdvZU/Kevin-s-Figma-Project?node-id=0-1)
+[Figma design](https://www.figma.com/design/xfJCCKsAvEEp4Lyk9kLaCt/Campus-Desk?node-id=0-1)
 
 The Figma file contains 13 separate frames with editable text and shapes. The original student dashboard is retained at node `3:2`. Screens are arranged in rows: authentication, student pages, staff pages, then mobile views. The examples use synthetic names and requests.
 

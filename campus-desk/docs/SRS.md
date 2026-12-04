@@ -1,6 +1,6 @@
 # Software Requirements Specification
 ## Campus Desk
-Version 1.1
+Version 1.2
 
 **Created:** 27 November 2026
 
@@ -9,6 +9,7 @@ Version 1.1
 | --- | --- | --- |
 | 1.0 | 27 November 2026 | Initial product requirements, use cases, API contract, database and interface design. |
 | 1.1 | 27 November 2026 | Expanded interface mockups for students, staff and mobile; added the Figma design link. |
+| 1.2 | 4 December 2026 | Refined use cases and relationships, refreshed the design link and interface text, and completed database sample-data and delivery details. |
 
 ## Table of Contents
 The table of contents in the Word and PDF versions lists all numbered sections and appendices with page numbers.
@@ -66,11 +67,11 @@ The team shall implement explicit REST endpoints so that server logic and fronte
 
 # 3. External Interface Requirements
 ## 3.1 User Interfaces
-The required routes are `/register`, `/login`, `/dashboard`, `/requests`, `/requests/new`, `/requests/[id]`, `/requests/[id]/edit` and `/categories.` The final route is staff-only. A role-aware navigation bar shall expose permitted pages and a working logout control. Direct navigation to a protected page shall require authentication and authorization.
+The required routes are `/register`, `/login`, `/dashboard`, `/requests`, `/requests/new`, `/requests/[id]`, `/requests/[id]/edit` and `/categories`. The final route is staff-only. A role-aware navigation bar shall expose permitted pages and a working logout control. Direct navigation to a protected page shall require authentication and authorization.
 
-The interface design includes 13 mockups for authentication, student pages, staff pages and mobile layouts. The student dashboard shows counts and recent requests for the signed-in student. Staff see counts and requests across all students, request handling controls and category management. Each request row links to its details. Status labels use text alongside color.
+The interface design includes 13 mockups for authentication, student pages, staff pages and mobile layouts. The student dashboard shows counts and recent requests for the signed-in student. Staff see counts and requests across all students, request handling controls and category management. Each request row links to its details. Status labels use text alongside color. Short navigation labels and controls use Capital Case. Button and status text is centered; form labels and request content remain left aligned.
 
-**Figma design:** [Campus Desk UI mockups](https://www.figma.com/design/rQ6UIsvVyf3ZrO5AecdvZU/Kevin-s-Figma-Project?node-id=0-1)
+**Figma design:** [Campus Desk UI mockups](https://www.figma.com/design/xfJCCKsAvEEp4Lyk9kLaCt/Campus-Desk?node-id=0-1)
 
 The Figma file contains separate editable frames for the screens below. The embedded mockups show the same layouts with example request data. Student edit and delete actions apply only while a request is open. Staff-created categories determine which services students can request. The staff detail view shows an in-progress request with the resolution form; an open request shows Start work.
 
@@ -145,7 +146,7 @@ Request summaries contain `id`, `title`, `location`, `status`, `category` {`id`,
 
 A create example is `{"title":"Official transcript request","description":"I need an official transcript for an internship application.","location":"Student Services counter","categoryId":"507f1f77bcf86cd799439011"}`. An omitted `location` is stored as an empty string. The server supplies `reporterId`, `status`=`open`, `resolutionNote`="", `resolvedAt`=null and timestamps. It ignores no protected input silently: `reporterId`, `role`, `status` and unknown body fields shall be rejected.
 
-A `status` example is `{"status":"resolved","resolutionNote":"The transcript is ready for collection."}. The response uses the Request detail shape. A validation error example is {"error":{"code":"VALIDATION_ERROR","message":"Check the highlighted fields.","fields":{"title":"Enter 5 to 120 characters."}}}`.
+A `status` example is `{"status":"resolved","resolutionNote":"The transcript is ready for collection."}`. The response uses the Request detail shape. A validation error example is `{"error":{"code":"VALIDATION_ERROR","message":"Check the highlighted fields.","fields":{"title":"Enter 5 to 120 characters."}}}`.
 
 **Business status codes:** 400 for invalid JSON, IDs, fields or query values; 401 for missing/expired sessions; 403 for a disallowed role; 404 for missing requests or another student's request; 409 for a locked request, invalid status transition, duplicate category or referenced category deletion; 413 for a JSON body above 16 KiB; 500 for an unexpected failure; 503 for database unavailability. Rate-limited auth requests use 429 through the auth library. Duplicate registration and login errors shall follow the pinned auth library's documented behavior without revealing credentials.
 
@@ -265,18 +266,35 @@ One user has zero or many requests, accounts and sessions. One category has zero
 Indexes shall include `categories.nameKey` unique; `requests(reporterId, createdAt, _id)`; `requests(status, createdAt, _id)`; and `requests(categoryId)`. Auth indexes shall follow the adapter schema and be ready before accepting traffic. Title substring search may scan the initial dataset; add a search index only if measured dataset growth needs it. No upload or binary data is stored.
 
 # Appendix C. Use Cases
-![Use-case diagram](design/use-cases.png)
+![Student and shared use cases](design/use-cases.png)
+
+![Staff use cases](design/use-cases-staff.png)
+
+The diagrams show the same Campus Desk system boundary in two views. Guests can register or log in. Students use their own requests; staff review all requests and manage categories. Staff login uses **UC-02**, not public registration.
+
+**Include:** **UC-04** and **UC-06** always invoke **UC-16** before saving. Arrows point from each base use case to the required included behavior.
+
+**Extend:** **UC-17** adds a work note to **UC-08** only when a staff member supplies one during the status change. Its arrow points to **UC-08**. The base flow can complete without a note. Resolution notes remain mandatory in **UC-09**.
 
 | ID and actor | Preconditions | Main flow and result | Alternate or failure |
 | --- | --- | --- | --- |
-| UC-01 Guest: register | Signed out | Enter name/email/password; validate; create student; open dashboard. | Invalid input shows fields; failed creation leaves no usable partial account. |
-| UC-02 Student/staff: log in/out | Account exists | Submit credentials; start session; show correct dashboard; log out; revoke session. | Invalid credentials show a generic error; revoked/expired session cannot call private APIs. |
-| UC-03 Student: create report | Signed in; active category exists | Enter report fields; save; view created report. | Invalid or deactivated category is rejected; entered values remain. |
-| UC-04 Student: manage own report | Own open report exists | Open details; edit and save, or confirm deletion; list reflects change. | Another owner's ID returns 404; status changed by staff returns 409. |
-| UC-05 Staff: resolve report | Report exists | Read all reports; start work; enter resolution note; resolve. | Student calls return 403; invalid transition returns 409; missing note returns 400. |
-| UC-06 Staff: manage categories | Staff session | Create category; rename; deactivate; delete if unused. | Duplicate name or referenced deletion returns 409; references remain valid. |
-| UC-07 Student/staff: find reports | Signed in | Open list; search/filter/sort/page; open an accessible record. | No matches show an empty state; invalid query returns 400. |
-| UC-08 Student/staff: view dashboard | Signed in | Load permitted counts and five recent reports; navigate to details. | Database failure shows retry; no reports shows zero counts. |
+| **UC-01 Register Account**. **Actor:** Guest | Signed out. | Enter name, email and password. Validate input, create a student account, start a session and open the dashboard. | Invalid input shows an error. Public registration cannot create a staff account. |
+| **UC-02 Log In**. **Actor:** Guest with an existing student or staff account | Signed out; account exists. | Enter email and password. Verify credentials, create a session and open the dashboard for the current role. | Invalid credentials show a generic error. Throttled attempts require a later retry. |
+| **UC-03 Log Out**. **Actor:** Student or Staff | Signed in. | Select Log Out. Revoke the current session and return to login. | A failed logout shows an error and offers a retry. |
+| **UC-04 Submit Request**. **Actor:** Student | Signed in; an active category exists. | Enter title, category, optional location and description. Include UC-16 to validate the details. Save an open request linked to the student and category, then show its detail. | Invalid input or an inactive category is rejected. Entered values remain. |
+| **UC-05 View Request**. **Actor:** Student or Staff | Signed in; request exists and is accessible. | Open a request from the list or dashboard. Check access and show the description, category, status, timestamps and any staff note. | Another student's request returns 404. Missing records and database failures show a readable error. |
+| **UC-06 Edit Request**. **Actor:** Student | Own request is open. | Open Edit Request, change permitted fields and save. Include UC-16. Recheck ownership and current status in the database write, then show the updated detail. | A concurrent staff update locks the request and returns 409. Another owner's ID returns 404. Retaining the current inactive category is allowed. |
+| **UC-07 Delete Request**. **Actor:** Student | Own request is open. | Select Delete Request and confirm in the dialog. Recheck ownership and status, delete only that request, then return to the list. | Cancel closes the dialog without deletion. A locked request returns 409; another owner's ID returns 404. |
+| **UC-08 Start Request Work**. **Actor:** Staff | Signed in as staff; request is open. | Open the request and select Mark In Progress. Save the allowed status transition. UC-17 extends this flow only when a work note is supplied. | A student receives 403. A skipped, repeated or concurrent transition returns 409. |
+| **UC-09 Resolve Request**. **Actor:** Staff | Signed in as staff; request is in progress. | Enter a resolution note of 5-1000 trimmed characters and select Mark Resolved. Validate the note, save resolved status and record the completion time. | A missing or invalid note returns 400. A stale status returns 409. The request remains unchanged on failure. |
+| **UC-10 Create Category**. **Actor:** Staff | Signed in as staff. | Enter a category name. Validate its length and case-insensitive uniqueness, then create an active category. | Blank or invalid names are rejected. A duplicate returns 409. |
+| **UC-11 Rename Category**. **Actor:** Staff | Signed in as staff; category exists. | Select Rename, enter a valid unique name and save. Existing requests display the updated category name. | Invalid input or a duplicate is rejected without changing the category. |
+| **UC-12 Change Category Availability**. **Actor:** Staff | Signed in as staff; category exists. | Select Deactivate or Activate. Save the availability flag. Deactivation removes the category from new-request choices while preserving existing references. | A missing category or failed write shows an error. Creation and deactivation coordinate through a transaction. |
+| **UC-13 Delete Category**. **Actor:** Staff | Signed in as staff; category exists and has no linked requests. | Select Delete and confirm. Check references within a transaction, then remove the unused category. | Cancel makes no change. Referenced categories return 409 and must be deactivated instead. |
+| **UC-14 Find Requests**. **Actor:** Student or Staff | Signed in. | Open the request list. Search titles, combine category/status filters, choose an order and page through accessible requests. Students see only their own records; staff see all. | No matches show an empty state. Invalid query values return 400. Changed filters reset to page 1. |
+| **UC-15 View Dashboard**. **Actor:** Student or Staff | Signed in. | Open Overview. Show total, open, in-progress and resolved counts and the five newest accessible requests. Open a request to view details. | No requests show zero counts. A database failure shows a retry message. |
+| **UC-16 Validate Request Details**. **Actor:** Included system behavior | Invoked by UC-04 or UC-06. | Always validate permitted fields, lengths, IDs and category eligibility before saving a request. New or changed categories must be active; an unchanged historical category may remain inactive. | Reject invalid or protected fields, retain form values and leave saved data unchanged. |
+| **UC-17 Add Work Note**. **Actor:** Staff; extension of UC-08 | UC-08 is running and the staff member has entered a non-empty work note. | At the optional work-note extension point, validate a note of at most 1000 characters and save it with the in-progress transition. This is not a separate later editing action. | An oversized note is rejected. If no note is supplied, UC-08 completes without this extension. |
 
 # Appendix D. Acceptance Criteria
 The release shall pass the following acceptance checks. Verification results shall be recorded separately.
@@ -300,4 +318,10 @@ The first release shall be delivered in five stages: application and database se
 
 The backend work includes authentication, permissions, validation, data integrity and API behavior. The frontend work includes navigation, forms, lists, dashboards and responsive styling. Integration and release checks cover the complete application.
 
-**Open decisions:** production hosting provider, MongoDB hosting, production domain and release date. These decisions do not change the functional requirements.
+**Deployment:** Vercel Hobby hosts the Next.js application and Node.js API at https://uph-akk-1912-campus-desk.vercel.app. MongoDB Atlas Free in Singapore provides the database in a personal organization.
+
+**Database delivery:** `scripts/init-db.ts` creates indexes and checks transaction support. `scripts/seed-demo.ts` supplies two synthetic students, one staff account, four categories and six requests with valid references and all three statuses. `Database-Setup.md` explains initialization, demo accounts and external password configuration. The sample seed uses a separate `campus_desk_demo` or `campus_desk_test` database and preserves existing records on reruns.
+
+**Release package:** The submission contains this SRS in Word and PDF, source code, MongoDB setup scripts and sample data. Each student uses `NIM_Name_CampusDesk` for their submission filenames. Dependency folders, build output, Git metadata and all `.env` files are excluded.
+
+**Open decisions:** None for the first-release scope.
