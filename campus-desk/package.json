@@ -12,7 +12,8 @@
     "db:init": "node --env-file=.env.local --import tsx scripts/init-db.ts",
     "seed:staff": "node --env-file=.env.local --import tsx scripts/seed-staff.ts",
     "start:test": "node --env-file=.env.test.local node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3001",
-    "test:performance": "node --env-file=.env.test.local --import tsx tests/performance.ts"
+    "test:performance": "node --env-file=.env.test.local --import tsx tests/performance.ts",
+    "seed:demo": "node --env-file-if-exists=.env.local --import tsx scripts/seed-demo.ts"
   },
   "dependencies": {
     "@better-auth/mongo-adapter": "1.7.28",
